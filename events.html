@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - CIS Club</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="navbar-content">
+                    <div class="logo">
+                        <img src="image/CisLogo.png" alt="CIS Club Logo" class="logo-img">
+                        <span>CIS Club</span>
+                    </div>
+                    <button class="menu-toggle" aria-label="Toggle navigation menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="events.html" class="active">Events</a></li>
+                        <li><a href="members.html">Join</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Upcoming Events</h1>
+            <p>Join us for exciting workshops, webinars, and networking events</p>
+        </div>
+    </section>
+
+    <!-- Events Filter -->
+    <section class="events-filter-section">
+        <div class="container">
+            <div class="filter-group">
+                <label for="eventSearch">Search Events:</label>
+                <input type="text" id="eventSearch" placeholder="Search by title or keyword..." aria-label="Search events">
+            </div>
+            <div class="filter-group">
+                <label for="categoryFilter">Filter by Category:</label>
+                <select id="categoryFilter" aria-label="Filter events by category">
+                    <option value="">All Events</option>
+                    <option value="workshop">Workshop</option>
+                    <option value="webinar">Webinar</option>
+                    <option value="hackathon">Hackathon</option>
+                    <option value="networking">Networking</option>
+                    <option value="competition">Competition</option>
+                </select>
+            </div>
+            <button id="resetFilter" class="btn btn-secondary" onclick="resetEventFilters()">Reset Filters</button>
+        </div>
+    </section>
+
+    <!-- Events List -->
+    <section class="events-section">
+        <div class="container">
+            <h2>Upcoming Events</h2>
+            <div class="events-grid">
+                <!-- AI Fest Event -->
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="image/Ai fest.jpg" alt="AI Fest">
+                        <span class="event-badge competition">Competition</span>
+                    </div>
+                    <div class="event-body">
+                        <h3>AI Fest</h3>
+                        <p class="event-description">Annual AI Innovation Festival featuring AI projects, competitions, and industry talks.</p>
+                        <div class="event-meta">
+                            <span class="meta-item"><i class="fas fa-calendar-alt"></i> Dec 20, 2025</span>
+                            <span class="meta-item"><i class="fas fa-clock"></i> 10:00 AM</span>
+                        </div>
+                        <div class="event-meta">
+                            <span class="meta-item"><i class="fas fa-map-marker-alt"></i> Main Hall</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Meet the Alumni Event -->
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="image/meet the alumni.jpg" alt="Meet the Alumni">
+                        <span class="event-badge networking">Networking</span>
+                    </div>
+                    <div class="event-body">
+                        <h3>Meet the Alumni</h3>
+                        <p class="event-description">Connect with successful alumni and learn about career opportunities in tech.</p>
+                        <div class="event-meta">
+                            <span class="meta-item"><i class="fas fa-calendar-alt"></i> Dec 22, 2025</span>
+                            <span class="meta-item"><i class="fas fa-clock"></i> 2:00 PM</span>
+                        </div>
+                        <div class="event-meta">
+                            <span class="meta-item"><i class="fas fa-map-marker-alt"></i> Auditorium</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Futsal Tournament Event -->
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="image/fustal turnament.jpg" alt="Futsal Tournament">
+                        <span class="event-badge competition">Competition</span>
+                    </div>
+                    <div class="event-body">
+                        <h3>Futsal Tournament</h3>
+                        <p class="event-description">Team-based futsal tournament to promote team spirit and community bonding.</p>
+                        <div class="event-meta">
+                            <span class="meta-item"><i class="fas fa-calendar-alt"></i> Jan 5, 2026</span>
+                            <span class="meta-item"><i class="fas fa-clock"></i> 3:00 PM</span>
+                        </div>
+                        <div class="event-meta">
+                            <span class="meta-item"><i class="fas fa-map-marker-alt"></i> Sports Arena</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Detail Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content event-modal-content">
+            <span class="close" onclick="closeEventModal()">&times;</span>
+            <div id="eventDetailContent">
+                <!-- Event details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>CIS Club</h4>
+                    <p>Empowering future tech leaders through collaboration and innovation.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>Email: info@cisclub.edu</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                    <p>Location: Computer Science Building</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                        <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+                        <button type="submit" aria-label="Subscribe to newsletter"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CIS Club. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTop" class="scroll-to-top" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
